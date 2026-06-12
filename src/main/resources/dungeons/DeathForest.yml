@@ -1,0 +1,99 @@
+display-name: "The End of the Beginning"
+description: "Một cuộc phiêu lưu mới bắt đầu với những thử thách đầu tiên."
+time: 30m
+open: always
+min-players: 1
+max-players: 4
+npcs:
+  Alex:
+    Content:
+      - "Xin chào {player} tôi tên là Alex, là một người thuộc làng Rune"
+      - "Tôi muốn cảnh báo với mọi người là hãy cẩn thận khi bước vào khu rừng này, nó rất nguy hiểm"
+      - "Tôi nghe nói có 1 tên quái vật có sừng, hắn chuyên đi bắt cóc dân làng và ăn thịt"
+      - "...."
+      - "Và em trai tôi đã mất tích...."
+      - "Xin mọi người hãy cứu nó!"
+      - "@Trigger{type=StartDungeon}" # Người chơi đọc tới đây thì dungeon mới bắt đầu
+    Location: "30,20,10"
+  AlexBrother:
+    Content:
+      - "Mọi người là ai?, sao lại giết cha????"
+      - "Thứ các người vừa mới giết là cha của tôi đó!!!!!!!"
+      - "Ông ấy vì dân làng mà đã lập khế ước với mụ phù thủy độc ác kia"
+      - "Mụ phù thủy kia đã lừa ông ấy và chiếm đoạt sức mạnh của ông ấy"
+      - "Biến ông ấy thành quái vật...."
+      - "Tôi vừa tìm được cách biến ông ấy trở lại hình dạng con người"
+      - "Nhưng....., mọi người đã ....."
+      - "Giết ông ấy rồi....."
+      - "@Trigger{type=EndDungeon}" # Người chơi đọc tới đây thì dungeon kết thúc {Các rương thưởng sẽ xuất hiện.}
+    Location: "30,20,10"
+story:
+  start: #Khi vừa tham gia dungeon
+    - "@spawnNPC{type=Alex}"
+  middle: #Khi đang ở giữa dungeon (sẽ gọi khi kết thúc các tầng ở giữa)
+    - "@onClear{value=1} @onMessage{text=Hắn vừa mới nói &eWindigo&r, có lẻ là trùm nơi này rồi, mau tiêu diệt rồi về thôi}" # đánh xong tầng 1
+  end: #Khi đánh xong tầng cuối
+    - "@spawnNPC{type=AlexBrother}"
+floors:
+  '1':
+    display-name: "The First Challenge"
+    description: "Đối mặt với những kẻ thù đầu tiên và thu thập vật phẩm cần thiết."
+    template: abc_floor1
+    mob-spawns:
+    - pos: -6,-60,7
+      id: Ghoul
+    - pos: 6,-60,9
+      id: Ghoul
+    - pos: 13,-60,4
+      id: Ghoul
+    bosses:
+    - spawn: 5,-60,22
+      id: WITHER_SKELETON
+      countdown: 6
+      dialogue:
+        before-spawn:
+          interval: "1s"
+          lines:
+            - "Ngài ấy cần được nghĩ ngơi"
+        after-spawn:
+          interval: "1s"
+          lines:
+            - "Nộ khí của ta sẽ thiêu đốt tất cả!"
+        before-death:
+          interval: "1s"
+          lines:
+            - "Ngài ấy...., sắp không cầm cự được rồi, ta không thể thua được."
+        after-death:
+          interval: "1s"
+          lines:
+            - "&fNgài &eWendigo&f hãy chạy đi......."
+    boss-mode: together
+  '2':
+    template: abc_floor2
+    display-name: "The Second Challenge"
+    description: "Đối mặt với những kẻ thù mạnh mẽ hơn và khám phá những khu vực mới."
+    spawn: -1,-60,-7
+    mob-spawns:
+    - pos: 0,-59,2
+      id: Ghoul
+    bosses:
+    - spawn: -3,-59,10
+      id: Nightharrow_Wendigo
+      dialogue:
+        before-spawn:
+          interval: "1s"
+          lines:
+            - "Các ngươi....., sao lại dám đánh bề tôi của."
+        after-spawn:
+          interval: "1s"
+          lines:
+            - "Nộ khí của ta sẽ thiêu đốt tất cả!"
+        before-death:
+          interval: "1s"
+          lines:
+            - "Con trai à, hãy chạy điiiiiiii"
+        after-death:
+          interval: "1s"
+          lines:
+            - "&fCuối cùng, ta đã không thể bảo vệ được dân làng rồi..."
+    boss-mode: together

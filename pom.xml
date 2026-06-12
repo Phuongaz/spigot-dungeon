@@ -1,0 +1,233 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.phuongaz</groupId>
+  <artifactId>dungeon</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <name>Dungeon</name>
+  <description>Instanced Dungeon plugin using dynamic worlds and damage tracking</description>
+  <url>https://example.com</url>
+
+  <properties>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <paper-api.version>1.21.4-R0.1-SNAPSHOT</paper-api.version>
+    <adventure.version>4.14.0</adventure.version>
+    <gson.version>2.10.1</gson.version>
+    <commons-lang3.version>3.13.0</commons-lang3.version>
+  </properties>
+
+  <repositories>
+    <repository>
+      <id>jitpack.io</id>
+      <url>https://jitpack.io</url>
+    </repository>
+    <repository>
+      <id>papermc-repo</id>
+      <url>https://repo.papermc.io/repository/maven-public/</url>
+    </repository>
+    <repository>
+      <id>sonatype</id>
+      <url>https://oss.sonatype.org/content/groups/public/</url>
+    </repository>
+    <repository>
+      <id>is-releases</id>
+      <url>https://repo.infernalsuite.com/repository/maven-releases/</url>
+    </repository>
+    <repository>
+      <id>is-snapshots</id>
+      <url>https://repo.infernalsuite.com/repository/maven-snapshots/</url>
+    </repository>
+    <repository>
+      <id>lumine-public</id>
+      <url>https://mvn.lumine.io/repository/maven-public/</url>
+    </repository>
+    <repository>
+      <id>lumine-snapshot</id>
+      <url>http://mvn.lumine.io/repository/maven-snapshots/</url>
+    </repository>
+    <repository>
+      <id>xenondevs</id>
+      <url>https://repo.xenondevs.xyz/releases</url>
+    </repository>
+    <repository>
+      <id>oraxen</id>
+      <name>Oraxen Repository</name>
+      <url>https://repo.oraxen.com/releases</url>
+    </repository>
+  </repositories>
+
+  <dependencies>
+    <dependency>
+      <groupId>com.github.SamJakob</groupId>
+      <artifactId>SpiGUI</artifactId>
+      <version>v1.4.1</version>
+    </dependency>
+    <dependency>
+      <groupId>io.th0rgal</groupId>
+      <artifactId>oraxen</artifactId>
+      <version>1.190.0</version>
+      <exclusions>
+        <exclusion>
+          <groupId>me.gabytm.util</groupId>
+          <artifactId>actions-spigot</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.jetbrains</groupId>
+          <artifactId>annotations</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.ticxo</groupId>
+          <artifactId>PlayerAnimator</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.github.stefvanschie.inventoryframework</groupId>
+          <artifactId>IF</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>io.th0rgal</groupId>
+          <artifactId>protectionlib</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>dev.triumphteam</groupId>
+          <artifactId>triumph-gui</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.bstats</groupId>
+          <artifactId>bstats-bukkit</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.jeff-media</groupId>
+          <artifactId>custom-block-data</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.jeff-media</groupId>
+          <artifactId>persistent-data-serializer</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>com.jeff_media</groupId>
+          <artifactId>MorePersistentDataTypes</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>gs.mclo</groupId>
+          <artifactId>java</artifactId>
+        </exclusion>
+      </exclusions>
+      <scope>provided</scope>
+    </dependency>
+    <!-- AdvancedSlimePaper API (provided at runtime by server) -->
+    <dependency>
+      <groupId>com.infernalsuite.asp</groupId>
+      <artifactId>api</artifactId>
+      <version>4.0.0-SNAPSHOT</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- File loader shaded to use local disk storage for slime worlds -->
+    <dependency>
+      <groupId>com.infernalsuite.asp</groupId>
+      <artifactId>file-loader</artifactId>
+      <version>4.0.0-SNAPSHOT</version>
+    </dependency>
+    <!-- MythicMobs API (provided) -->
+    <dependency>
+      <groupId>io.lumine</groupId>
+      <artifactId>Mythic-Dist</artifactId>
+      <version>5.6.1</version>
+      <scope>provided</scope>
+    </dependency>
+    <!-- Paper API -->
+    <dependency>
+      <groupId>io.papermc.paper</groupId>
+      <artifactId>paper-api</artifactId>
+      <version>${paper-api.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Adventure API (provided by Paper at runtime) -->
+    <dependency>
+      <groupId>net.kyori</groupId>
+      <artifactId>adventure-api</artifactId>
+      <version>${adventure.version}</version>
+      <scope>provided</scope>
+    </dependency>
+
+    <!-- Thư viện sẽ được shade -->
+    <dependency>
+      <groupId>com.google.code.gson</groupId>
+      <artifactId>gson</artifactId>
+      <version>${gson.version}</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-lang3</artifactId>
+      <version>${commons-lang3.version}</version>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <release>17</release>
+        </configuration>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-shade-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <phase>package</phase>
+            <goals>
+              <goal>shade</goal>
+            </goals>
+            <configuration>
+              <createDependencyReducedPom>false</createDependencyReducedPom>
+
+              <!-- Chặn Paper và Adventure API khỏi JAR -->
+              <filters>
+                <filter>
+                  <artifact>io.papermc.paper:paper-api</artifact>
+                  <excludeDefaults>true</excludeDefaults>
+                </filter>
+                <filter>
+                  <artifact>net.kyori:adventure-api</artifact>
+                  <excludeDefaults>true</excludeDefaults>
+                </filter>
+              </filters>
+
+              <relocations>
+                <relocation>
+                  <pattern>com.samjakob.spigui</pattern>
+                  <shadedPattern>com.phuongaz.dungeon.libs.spigui</shadedPattern>
+                </relocation>
+                <relocation>
+                  <pattern>com.google.gson</pattern>
+                  <shadedPattern>com.phuongaz.dungeon.libs.gson</shadedPattern>
+                </relocation>
+                <relocation>
+                  <pattern>org.apache.commons.lang3</pattern>
+                  <shadedPattern>com.phuongaz.dungeon.libs.commons.lang3</shadedPattern>
+                </relocation>
+              </relocations>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+      </resource>
+    </resources>
+  </build>
+</project>

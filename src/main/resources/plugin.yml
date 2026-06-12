@@ -1,0 +1,20 @@
+name: Dungeon
+main: com.phuongaz.dungeon.DungeonPlugin
+version: 1.0.0
+api-version: '1.20'
+authors: [ PhuongAZ ]
+website: https://example.com
+softdepend: [AdvancedSlimePaper, SlimeWorldManager, MythicMobs]
+commands:
+  dungeon:
+    description: Manage dungeons
+    usage: /dungeon <create|edit|start>
+    aliases: [dgn]
+    permission: dungeon.command
+  party:
+    description: Manage dungeon parties
+    usage: /party <create|invite|join|leave|disband>
+permissions:
+  dungeon.command:
+    description: Allows using /dungeon
+    default: op

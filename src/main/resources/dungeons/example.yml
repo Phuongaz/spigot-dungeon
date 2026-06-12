@@ -1,0 +1,68 @@
+display-name: "The Begin Of Death"
+description: "Một thử thách khắc nghiệt dành cho đội dũng sĩ."
+time: "30m"
+open: "always"
+min-players: 2
+max-players: 4
+
+floors:
+  1:
+    display-name: "Tầng 1 - Nghĩa địa"
+    description: "Dọn sạch lũ xác sống và tìm mảnh vỡ ký ức."
+    template: "example_floor1"
+    spawn: "100,64,100"
+    mobs: 15
+    mob-id: "ZombieTier1"
+    require-items:
+      - "Mảnh vỡ ký ức"
+      - "Chai thủy tinh cũ"
+    bosses:
+      - id: "BossFloor1A"
+        spawn: "105,64,100"
+        countdown: 3
+        dialogue:
+          before-spawn:
+            interval: "1s"
+            lines:
+              - "Ngươi sẽ không qua nổi ta!"
+          after-spawn:
+            interval: "1s"
+            lines:
+              - "Nộ khí của ta sẽ thiêu đốt tất cả!"
+      - id: "BossFloor1B"
+        spawn: "110,64,100"
+        countdown: 5
+        dialogue:
+          before-spawn:
+            interval: "1s"
+            lines:
+              - "Các ngươi hãy chuẩn bị tinh thần đi..."
+          after-spawn:
+            interval: "2s"
+            lines:
+              - "Hỡi kẻ xâm phạm, ta sẽ nghiền nát ngươi!"
+    boss-mode: "sequential"
+    rewards:
+      exp: 500
+      items:
+        drop-location: "104,64,102"
+        items: []
+
+  2:
+    display-name: "Tầng 2 - Hầm mộ"
+    description: "Tiến sâu vào hầm mộ cổ xưa."
+    template: "example_floor2"
+    spawn: "200,64,200"
+    mobs: 0
+    mob-spawns:
+      - id: "SkeletonTier1"
+        pos: "202,64,200"
+      - id: "SkeletonTier1"
+        pos: "203,64,200"
+    boss: "BossFloor2"
+    boss-spawn: "205,64,205"
+    rewards:
+      exp: 800
+      items:
+        drop-location: ""
+        items: []

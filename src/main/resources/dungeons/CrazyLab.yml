@@ -1,0 +1,121 @@
+display-name: "The Mad Invention"
+description: "Một phòng thí nghiệm nơi nhà bác học điên Dr. Kraum tiến hành thí nghiệm cấm."
+time: 35m
+open: always
+min-players: 1
+max-players: 4
+
+npcs:
+  LabAssistant:
+    Skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjBhYjI5YzE3YzE5YzE5YzE5YzE5YzE5YzE5YzE5YzE5In19fQ=="
+    Content:
+      - "Ngươi… {player}…! Mau dừng ông ta lại!"
+      - "Dr. Kraum từng là một thiên tài, muốn chế tạo cỗ máy chữa bệnh cho cả thế giới."
+      - "Nhưng các thí nghiệm đã vượt khỏi tầm kiểm soát."
+      - "@giveBook{type=KraumNotes1}"
+      - "@Trigger{type=StartDungeon}"
+    Location: "12,70,8"
+
+  AutoRecorder:
+    Skin: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYjBhYjI5YzE3YzE5YzE5YzE5YzE5YzE5YzE5YzE5YzE5In19fQ=="
+    Content:
+      - "§e[Máy ghi âm tự động phát:]"
+      - "\"Ngày cuối cùng… Nếu ai tìm thấy, xin tha thứ… Ta không còn là chính mình nữa.\""
+      - "\"Ta đã tin rằng khoa học có thể vượt qua mọi ranh giới… nhưng ta sai.\""
+      - "\"Xin hãy phá huỷ cỗ máy này… để không còn ai lặp lại sai lầm của ta.\""
+      - "@Trigger{type=EndDungeon}" # Người chơi đọc tới đây thì dungeon kết thúc {Các rương thưởng sẽ xuất hiện.}
+    Location: "15,70,10"
+
+story:
+  start: #Khi người chơi vừa tham gia dungeon
+    - "@spawnNPC{type=LabAssistant}"
+  middle: #Khi người chơi đang ở giữa dungeon (sẽ gọi khi kết thúc các tầng ở giữa)
+    - "@onClear{value=1} @onMessage{text=Nhật ký cháy dở rơi xuống từ bàn thí nghiệm…}" # đánh xong tầng 1
+    - "@onClear{value=2} @giveBook{type=KraumNotes2}" # đánh xong tầng 2
+  end: #Khi đánh xong tầng cuối
+    - "@spawnNPC{type=AutoRecorder}" # tạo NPC máy ghi âm tự động
+    - "@giveBook{type=KraumFinal}" # cho người chơi (leader) sách cuối cùng
+
+floors:
+  '1':
+    display-name: "Test Chamber"
+    description: "Những sinh vật thí nghiệm thất bại lạc lối."
+    template: lab_floor1
+    mob-spawns:
+      - pos: -5,-60,7
+        id: FailedExperiment
+      - pos: 8,-60,9
+        id: MutantSpider
+    bosses:
+      - spawn: 0,-60,12
+        id: BioGolem
+        dialogue:
+          before-spawn:
+            interval: "1s"
+            lines:
+              - "Nó… nó đang sống!"
+          after-spawn:
+            interval: "1s"
+            lines:
+              - "Máu… cần nhiều máu hơn!"
+          before-death:
+            interval: "1s"
+            lines:
+              - "Giải thoát… cho ta…"
+    boss-mode: together
+
+  '2':
+    template: lab_floor2
+    display-name: "Core Laboratory"
+    description: "Đối mặt với Dr. Kraum, nay đã trở thành nửa người nửa máy."
+    spawn: -1,-60,-7
+    bosses:
+      - spawn: 0,-59,10
+        id: DrKraum_Mad
+        dialogue:
+          before-spawn:
+            interval: "1s"
+            lines:
+              - "Chào mừng… các ngươi đến với… cỗ máy cứu thế giới!"
+          after-spawn:
+            interval: "1s"
+            lines:
+              - "Khoa học… là tất cả! Các ngươi sẽ là vật thử nghiệm cuối!"
+          before-death:
+            interval: "1s"
+            lines:
+              - "Không… đây không phải… điều ta muốn…"
+          after-death:
+            interval: "1s"
+            lines:
+              - "Xin hãy… phá huỷ… tất cả…"
+    boss-mode: together
+
+books:
+  KraumNotes1:
+    id: "KraumNotes1"
+    type: "WRITTEN_BOOK"
+    title: "Nhật ký Dr. Kraum I"
+    author: "Dr. Kraum"
+    pages:
+      - "Ngày 1: Bệnh dịch lan nhanh. Ta sẽ chế tạo một cỗ máy thanh lọc khí quyển.\n
+         Nó sẽ cứu tất cả mọi người."
+
+  KraumNotes2:
+    id: "KraumNotes2"
+    type: "WRITTEN_BOOK"
+    title: "Nhật ký Dr. Kraum II"
+    author: "Dr. Kraum"
+    pages:
+      - "Ngày 67: Các thử nghiệm đầu tiên thất bại.\n
+         Một số tình nguyện viên biến dạng… nhưng ta không thể dừng lại."
+
+  KraumFinal:
+    id: "KraumFinal"
+    type: "WRITTEN_BOOK"
+    title: "Lời cuối của Kraum"
+    author: "Dr. Kraum"
+    pages:
+      - "Nếu ai đọc được điều này… xin tha thứ.\n
+         Ta chưa bao giờ muốn huỷ diệt.\n
+         Ta chỉ muốn cứu lấy mọi người… nhưng ta đã đánh mất chính mình."

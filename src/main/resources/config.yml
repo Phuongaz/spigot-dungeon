@@ -1,0 +1,78 @@
+###############################################
+# Dungeon Plugin - Default Configuration
+#
+# Lưu ý:
+# - Khuyến khích sử dụng cấu hình tách file tại thư mục: plugins/Dungeon/dungeons/<tên>.yml
+# - Phần 'dungeons:' bên dưới dùng như ví dụ và fallback nếu chưa có file riêng.
+###############################################
+
+# Lệnh đưa người chơi về hub sau khi kết thúc dungeon
+hub-command: "hub"
+
+dungeons:
+  ExampleDungeon:
+    # Tên hiển thị & mô tả cho dungeon
+    display-name: "The Begin Of Death"
+    description: "Một thử thách khắc nghiệt dành cho đội dũng sĩ."
+
+    # Giới hạn thời gian (h, m, s) và lịch mở cửa (tùy chọn)
+    time: "30m"
+    open: "always"
+
+    # Số lượng người chơi tối thiểu/tối đa trong party để bắt đầu
+    min-players: 2
+    max-players: 4
+
+    floors:
+      1:
+        display-name: "Tầng 1 - Nghĩa địa"
+        description: "Dọn sạch lũ xác sống và tìm mảnh vỡ ký ức."
+        template: "example_floor1"
+        spawn: "100,64,100"
+
+        # Cách 1: Spawn theo mob-id + số lượng (grid quanh spawn)
+        mobs: 15
+        mob-id: "ZombieTier1"
+
+        # Yêu cầu vật phẩm để lên tầng tiếp theo (chỉ kiểm tra sau khi đã clear quái/boss)
+        require-items:
+          - "Mảnh vỡ ký ức"
+          - "Chai thủy tinh cũ"
+
+        # Cấu hình boss: có thể nhiều boss, cùng lúc (together) hoặc tuần tự (sequential)
+        bosses:
+          - id: "BossFloor1A"
+            spawn: "105,64,100"
+          - id: "BossFloor1B"
+            spawn: "110,64,100"
+        boss-mode: "sequential"  # hoặc: together
+
+        rewards:
+          exp: 500
+          items:
+            drop-location: "104,64,102"
+            items: []
+
+      2:
+        display-name: "Tầng 2 - Hầm mộ"
+        description: "Tiến sâu vào hầm mộ cổ xưa."
+        template: "example_floor2"
+        spawn: "200,64,200"
+
+        # Cách 2: Chỉ định danh sách điểm spawn mob cụ thể
+        mobs: 0
+        mob-spawns:
+          - id: "SkeletonTier1"
+            pos: "202,64,200"
+          - id: "SkeletonTier1"
+            pos: "203,64,200"
+
+        # Hỗ trợ cấu hình boss dạng cũ (legacy) 1 boss duy nhất
+        boss: "BossFloor2"
+        boss-spawn: "205,64,205"
+
+        rewards:
+          exp: 800
+          items:
+            drop-location: ""
+            items: []
